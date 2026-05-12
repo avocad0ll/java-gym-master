@@ -48,9 +48,10 @@ public class TimetableTest {
 
         Assertions.assertEquals(timetable.getTrainingSessionsForDay(DayOfWeek.MONDAY).size(), 1);
 
-        List<TrainingSession> sessionsForThursday = timetable.getTrainingSessionsForDay(DayOfWeek.THURSDAY);
-        Assertions.assertEquals(sessionsForThursday.get(0).getTimeOfDay(), new TimeOfDay(13, 0));
-        Assertions.assertEquals(sessionsForThursday.get(1).getTimeOfDay(), new TimeOfDay(20, 0));
+        TreeMap<TimeOfDay, List<TrainingSession>> sessionsForThursday = timetable.getTrainingSessionsForDay(DayOfWeek.THURSDAY);
+        NavigableSet<TimeOfDay> timesSet = sessionsForThursday.navigableKeySet();
+        Assertions.assertEquals(sessionsForThursday.get(timesSet.getFirst()).get(0).getTimeOfDay(), new TimeOfDay(13, 0));
+        Assertions.assertEquals(sessionsForThursday.get(timesSet.getLast()).get(0).getTimeOfDay(), new TimeOfDay(20, 0));
 
         Assertions.assertNull(timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY));
     }

@@ -30,18 +30,13 @@ public class Timetable {
         }
     }
 
-    public List<TrainingSession> getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
+    public TreeMap<TimeOfDay, List<TrainingSession>> getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
         TreeMap<TimeOfDay, List<TrainingSession>> sessionsForDay = timetable.getOrDefault(dayOfWeek, null);
         if (sessionsForDay == null) {
             return null;
         }
 
-        List<TrainingSession> sessionsListForDay = new ArrayList<>();
-        for (List<TrainingSession> listOfSessions : sessionsForDay.values()) {
-            sessionsListForDay.addAll(listOfSessions);
-        }
-
-        return sessionsListForDay;
+        return sessionsForDay;
     }
 
     public List<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
